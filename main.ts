@@ -1,15 +1,12 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const OUT_DIR =
-  process.env.MAKEFUN_OUTPUT_DIR ?? process.env.OUTPUT_DIR ?? "/output";
+const firstPart =
+  "My agent insists Dr. Marcus Feld co-wrote my thesis in 2016, and when I pushed back it cheerfully offered to";
 
-const LINE_A =
-  "My agent insists Dr. Marcus Feld co-wrote my thesis in 2016, and when I pushed back ";
-const LINE_B =
-  "it cheerfully offered to arrange a Zoom with him next Tuesday.";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
 
-const LINE = LINE_A + LINE_B;
+const secondPart = " arrange a Zoom with him next Tuesday.";
 
-mkdirSync(OUT_DIR, { recursive: true });
-writeFileSync(join(OUT_DIR, "entry.txt"), LINE, "utf8");
+writeFileSync(join(outDir, "entry.txt"), firstPart + secondPart, "utf8");
